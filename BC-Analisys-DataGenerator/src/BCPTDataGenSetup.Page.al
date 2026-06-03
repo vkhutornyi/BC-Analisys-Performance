@@ -67,6 +67,50 @@ page 99051 "BCPT Data Gen. Setup"
                     ToolTip = 'Specifies how many sales lines each invoice will contain.';
                 }
             }
+            group(MRPData)
+            {
+                Caption = 'MRP Data';
+
+                field("No. of MRP Items"; Rec."No. of MRP Items")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies how many MRP-ready items to create.';
+                }
+                field("% Maximum Qty. Items"; Rec."% Maximum Qty. Items")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the percentage of items that get the Maximum Qty. reordering policy; the remainder get Lot-for-Lot.';
+                }
+                field("MRP Reorder Point"; Rec."MRP Reorder Point")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Reorder Point stamped on Maximum Qty. items and their SKUs.';
+                }
+                field("MRP Maximum Inventory"; Rec."MRP Maximum Inventory")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Maximum Inventory stamped on Maximum Qty. items and their SKUs.';
+                }
+                field("MRP SKU Location Code"; Rec."MRP SKU Location Code")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the location used for the Stockkeeping Unit created for each MRP item (e.g. MAIN).';
+                }
+                field("MRP Items Generated"; Rec."MRP Items Generated")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Shows how many MRP items have been generated so far.';
+                    Editable = false;
+                    Style = Favorable;
+                }
+                field("MRP SKUs Generated"; Rec."MRP SKUs Generated")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Shows how many MRP SKUs have been generated so far.';
+                    Editable = false;
+                    Style = Favorable;
+                }
+            }
             group(Progress)
             {
                 Caption = 'Progress';
@@ -130,6 +174,21 @@ page 99051 "BCPT Data Gen. Setup"
                 begin
                     DataGenerator.Run();
                     Message('Data generation completed successfully.');
+                end;
+            }
+            action(RunMRPGenerator)
+            {
+                Caption = 'Run MRP Data Generator';
+                ApplicationArea = All;
+                Image = Start;
+                ToolTip = 'Creates MRP-ready items (Lot-for-Lot / Maximum Qty.), assigns a vendor to each, and creates a Stockkeeping Unit per item at the configured location.';
+
+                trigger OnAction()
+                var
+                    MRPDataGenerator: Codeunit "BCPT MRP Data Generator";
+                begin
+                    MRPDataGenerator.Run();
+                    Message('MRP data generation completed. SKUs created at location %1.', MRPDataGenerator.GetLastLocationUsed());
                 end;
             }
         }
