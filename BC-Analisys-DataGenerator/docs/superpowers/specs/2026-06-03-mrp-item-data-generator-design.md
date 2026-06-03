@@ -134,11 +134,14 @@ For each item to create:
    groups — same as the existing `GenerateItems`.
 3. `Description := 'MRP-ITEM-' + index` — the idempotency anchor for re-runs.
 4. `Validate("Vendor No.", NextVendor())` — round-robin over the loaded vendor pool.
-5. Policy decision by running index: the first `round(Count × %MaxQty)` items →
-   **Maximum Qty.** (also set `Replenishment System` = Purchase, stamp Reorder Point +
-   Maximum Inventory); the remainder → **Lot-for-Lot** (leave default Replenishment System).
-6. `Modify(true)`.
-7. Checkpoint every 100 items: `SaveMRPItemProgress(100)` + `Commit()`; save the remainder
+5. `Replenishment System` = **Purchase** is set on **all** MRP items — they all carry a
+   Vendor No. so MRP generates purchase-order suggestions (Purchase is also the BC item
+   default, so this is a no-op on standard BC that removes an environment assumption).
+6. Policy decision by running index: the first `round(Count × %MaxQty)` items →
+   **Maximum Qty.** (stamp Reorder Point + Maximum Inventory); the remainder → **Lot-for-Lot**
+   (no Reorder Point / Maximum Inventory — that policy is demand-driven).
+7. `Modify(true)`.
+8. Checkpoint every 100 items: `SaveMRPItemProgress(100)` + `Commit()`; save the remainder
    (`Count mod 100`) after the loop.
 
 ### 5.2 GenerateSKUs (Approach A)
