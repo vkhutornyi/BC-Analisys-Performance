@@ -92,6 +92,48 @@ table 99050 "BCPT Data Gen. Setup"
         {
             Caption = 'Start from Scratch';
         }
+        field(60; "No. of MRP Items"; Integer)
+        {
+            Caption = 'No. of MRP Items to Create';
+            MinValue = 0;
+            InitValue = 100;
+        }
+        field(61; "% Maximum Qty. Items"; Integer)
+        {
+            Caption = '% of Items with Maximum Qty. Policy';
+            MinValue = 0;
+            MaxValue = 100;
+            InitValue = 50;
+        }
+        field(62; "MRP Reorder Point"; Decimal)
+        {
+            Caption = 'MRP Reorder Point';
+            MinValue = 0;
+            InitValue = 50;
+        }
+        field(63; "MRP Maximum Inventory"; Decimal)
+        {
+            Caption = 'MRP Maximum Inventory';
+            MinValue = 0;
+            InitValue = 200;
+        }
+        field(64; "MRP SKU Location Code"; Code[10])
+        {
+            Caption = 'MRP SKU Location Code';
+            TableRelation = Location;
+        }
+        field(70; "MRP Items Generated"; Integer)
+        {
+            Caption = 'MRP Items Generated (Progress)';
+            MinValue = 0;
+            Editable = false;
+        }
+        field(71; "MRP SKUs Generated"; Integer)
+        {
+            Caption = 'MRP SKUs Generated (Progress)';
+            MinValue = 0;
+            Editable = false;
+        }
     }
 
     keys
@@ -112,6 +154,11 @@ table 99050 "BCPT Data Gen. Setup"
             Setup."No. of IJ Lines SN" := 100;
             Setup."No. of Sales Invoices" := 1000;
             Setup."Lines per Invoice" := 1000;
+            Setup."No. of MRP Items" := 100;
+            Setup."% Maximum Qty. Items" := 50;
+            Setup."MRP Reorder Point" := 50;
+            Setup."MRP Maximum Inventory" := 200;
+            Setup."MRP SKU Location Code" := 'MAIN';
             Setup.Insert(true);
         end;
         exit(Setup);
@@ -128,6 +175,8 @@ table 99050 "BCPT Data Gen. Setup"
         Setup."IJ No SN Posted" := false;
         Setup."IJ SN Posted" := false;
         Setup."Sales Invoices Posted" := 0;
+        Setup."MRP Items Generated" := 0;
+        Setup."MRP SKUs Generated" := 0;
         Setup."Start from Scratch" := false;
         Setup.Modify(true);
     end;
