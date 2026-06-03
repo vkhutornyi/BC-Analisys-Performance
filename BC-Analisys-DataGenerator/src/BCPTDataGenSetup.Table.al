@@ -107,19 +107,19 @@ table 99050 "BCPT Data Gen. Setup"
         }
         field(62; "MRP Reorder Point"; Decimal)
         {
-            Caption = 'MRP Reorder Point';
+            Caption = 'Reorder Point for MRP SKUs';
             MinValue = 0;
             InitValue = 50;
         }
         field(63; "MRP Maximum Inventory"; Decimal)
         {
-            Caption = 'MRP Maximum Inventory';
+            Caption = 'Maximum Inventory for MRP SKUs';
             MinValue = 0;
             InitValue = 200;
         }
         field(64; "MRP SKU Location Code"; Code[10])
         {
-            Caption = 'MRP SKU Location Code';
+            Caption = 'Location Code for MRP SKUs';
             TableRelation = Location;
         }
         field(70; "MRP Items Generated"; Integer)
@@ -158,6 +158,7 @@ table 99050 "BCPT Data Gen. Setup"
             Setup."% Maximum Qty. Items" := 50;
             Setup."MRP Reorder Point" := 50;
             Setup."MRP Maximum Inventory" := 200;
+            // Default location; codeunit 99053 ResolveLocation falls back to the first Location if MAIN is absent
             Setup."MRP SKU Location Code" := 'MAIN';
             Setup.Insert(true);
         end;
