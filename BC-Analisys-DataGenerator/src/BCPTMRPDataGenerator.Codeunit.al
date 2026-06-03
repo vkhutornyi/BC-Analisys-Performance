@@ -33,6 +33,10 @@ codeunit 99053 "BCPT MRP Data Generator"
         // Reload items from a prior run so an interrupted run resumes instead of duplicating
         LoadMRPItemsFromDB('MRP-ITEM-', MRPItemList);
 
+        // Continue the vendor round-robin where a prior run left off
+        if VendorList.Count() > 0 then
+            VendorIdx := MRPItemList.Count() mod VendorList.Count();
+
         // Split is by global running index, computed from the configured total — stays exact on resume
         MaxQtyTarget := Round(Setup."No. of MRP Items" * Setup."% Maximum Qty. Items" / 100, 1);
 
@@ -258,8 +262,10 @@ codeunit 99053 "BCPT MRP Data Generator"
             Item.Validate("VAT Prod. Posting Group", VATProdPostingGroup);
             Item.Validate("Vendor No.", NextVendor(VendorList));
 
+            // All MRP items are purchase-replenished (they carry a Vendor No. for purchase planning)
+            Item.Validate("Replenishment System", Item."Replenishment System"::Purchase);
+
             if GlobalIdx <= MaxQtyTarget then begin
-                Item.Validate("Replenishment System", Item."Replenishment System"::Purchase);
                 Item.Validate("Reordering Policy", Item."Reordering Policy"::"Maximum Qty.");
                 Item.Validate("Reorder Point", ReorderPoint);
                 Item.Validate("Maximum Inventory", MaxInventory);
